@@ -293,23 +293,4 @@ Password: 123456
 ✔ Modal auto-close
 ✔ Screens still accessible while logged-out
 
-📌 Future Enhancements
 
-🔹 Dark mode
-🔹 Profile module
-🔹 Wishlist feature
-🔹 API-based authentication
-🔹 Unit tests
-🔹 Deep linking
-🔹 Animations
-
-👨‍💻 Purpose
-
-This project was implemented as a React Native Practical Assessment to showcase:
-
-✔ Best-practice folder structure
-✔ Predictable & scalable state management
-✔ Persistent user session
-✔ Secure action-gated login
-✔ Clean UI with reusable components
-✔ Performance awareness
