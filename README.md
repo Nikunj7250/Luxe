@@ -1,97 +1,315 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+🛍 React Native Shopping App — Documentation
+📖 Project Overview
 
-# Getting Started
+This project is a shopping application built with React Native and TypeScript that demonstrates:
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+✔ Authentication Flow
+✔ State Management using Redux Toolkit
+✔ Persistent Storage using AsyncStorage
+✔ Cart & Order Management
+✔ Navigation using React Navigation
+✔ Clean Architecture & Reusable Components
 
-## Step 1: Start Metro
+The application fetches product data from a public API and allows users to browse, view details, add products to cart, and place orders. Certain actions such as Add to Cart require authentication.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+🧠 Core Concepts
+Authentication Rule
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Users can browse products without login
 
-```sh
-# Using npm
+Users must login only when adding a product to cart
+
+Login is handled via a modal popup
+
+After login:
+✔ The modal closes automatically
+✔ The product is immediately added to cart
+
+✨ Key Features
+🔐 Authentication
+
+Mock user credentials:
+
+Email: test@zignuts.com 
+Email: practical@zignuts.com
+Password: 123456
+
+
+Includes:
+
+✔ Redux-powered authentication
+✔ Persistent session stored in AsyncStorage
+✔ Auto login when app restarts
+✔ Logout clears session + cart only
+✔ Order history remains intact
+
+🛍 Product List
+
+Fetches data from:
+
+https://fakestoreapi.com/products
+
+
+Displays:
+
+Product Image
+
+Title
+
+Price
+
+UI:
+
+✔ 2-column optimized list
+✔ Memoized rendering
+✔ Loading & error states handled
+
+📄 Product Details
+
+Shows:
+
+✔ Image
+✔ Title
+✔ Description
+✔ Price
+
+Includes Add to Cart button with login-gate behavior.
+
+🛒 Cart
+
+Features include:
+
+✔ View added products
+✔ Increase quantity
+✔ Decrease quantity
+✔ Remove product
+✔ Dynamic total calculation
+✔ Cart stored in AsyncStorage
+✔ Cart badge count in header
+
+If user is NOT logged-in:
+
+➡ Cart screen remains accessible
+➡ Shows message: “Please login to view your cart”
+
+(No crash, no forced redirect.)
+
+🧾 Orders
+
+When placing an order:
+
+An order object is created containing:
+
+{
+ "id": "uuid",
+ "date": "timestamp",
+ "items": [...],
+ "total": 123
+}
+
+
+✔ Saved in AsyncStorage
+✔ Cart is cleared
+✔ Redirected to Order History screen
+
+Order History:
+
+✔ Lists all past orders
+✔ Sorted newest first
+✔ If user logged-out → shows login message
+
+🧭 Navigation Flow
+Product List
+   ↓
+Product Details
+   ↓
+Add to Cart
+   ↓
+Cart
+   ↓
+Place Order
+   ↓
+Order History
+
+
+If NOT logged in while adding to cart:
+
+Add to Cart → Login Modal → Login Success → Product Added
+
+🏗 Architecture & Folder Structure
+src
+ ├── assets/          # images, svg
+ ├── components/      # reusable UI components
+ ├── feature/         # Redux slices
+ │    ├── auth/
+ │    └── cart/
+ ├── hooks/
+ ├── navigation/
+ ├── screens/
+ │    ├── product-list/
+ │    ├── product-detail/
+ │    ├── cart/
+ │    └── order-history/
+ ├── services/        # API + helpers
+ ├── storage/         # AsyncStorage handlers
+ ├── utils/
+ └── store/
+
+🧠 State Management
+Redux Toolkit Slices
+Auth Slice
+
+Handles:
+
+loginStart
+
+loginSuccess
+
+loginFailure
+
+restoreSession
+
+logout
+
+State:
+
+isAuthenticated
+token
+user
+loading
+error
+
+Cart Slice
+
+Actions:
+
+addToCart
+
+increaseQty
+
+decreaseQty
+
+removeFromCart
+
+clearCart
+
+Selectors
+
+Used for optimized reads:
+
+selectCartItems
+
+selectCartCount
+
+selectCartTotal
+
+💾 Persistent Storage
+
+Using AsyncStorage
+
+Key	Purpose
+AUTH_SESSION	Logged-in user info
+APP_CART	Saved cart items
+APP_ORDERS	Order history
+🔐 Logout Behaviour
+
+When user logs out:
+
+✔ Redux auth reset
+✔ Redux cart cleared
+✔ Auth session removed
+✔ Cart storage removed
+✔ Order history remains
+
+Logout button is shown only when logged-in.
+
+🧩 Reusable Components
+Component	Description
+AppHeader	Reusable header with icons & badge
+ProductCard	Product grid card
+LoginModal	Authentication popup
+CartItemCard	Cart row item
+HeaderAction	Icon + badge handler
+🎨 UI & Performance Notes
+
+✔ Glassmorphism support in header
+✔ Optimized FlatList
+✔ Avoid unnecessary re-renders
+✔ Components memoized where required
+✔ Hooks abstract logic out of UI
+✔ Safe error handling everywhere
+
+🛠 Tech Stack
+
+React Native
+
+TypeScript
+
+Redux Toolkit
+
+React Navigation
+
+AsyncStorage
+
+Axios
+
+▶️ Setup & Run
+Install dependencies
+npm install
+
+
+or
+
+yarn install
+
+Start Metro
 npm start
 
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+Run on Android
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+Run on iOS
+cd ios && pod install && cd ..
 npm run ios
 
-# OR using Yarn
-yarn ios
-```
+🔑 Login Test Users
+Email: test@zignuts.com
+Password: 123456
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+or
 
-## Step 3: Modify your app
+Email: practical@zignuts.com
+Password: 123456
 
-Now that you have successfully run the app, let's make changes!
+🧪 Edge Cases Handled
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+✔ API failure
+✔ Invalid login
+✔ Add-to-cart retry after login
+✔ Prevent negative qty
+✔ Persisted cart & auth
+✔ State reset on logout
+✔ Modal auto-close
+✔ Screens still accessible while logged-out
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+📌 Future Enhancements
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+🔹 Dark mode
+🔹 Profile module
+🔹 Wishlist feature
+🔹 API-based authentication
+🔹 Unit tests
+🔹 Deep linking
+🔹 Animations
 
-## Congratulations! :tada:
+👨‍💻 Purpose
 
-You've successfully run and modified your React Native App. :partying_face:
+This project was implemented as a React Native Practical Assessment to showcase:
 
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+✔ Best-practice folder structure
+✔ Predictable & scalable state management
+✔ Persistent user session
+✔ Secure action-gated login
+✔ Clean UI with reusable components
+✔ Performance awareness
