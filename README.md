@@ -9,7 +9,7 @@ This project is a shopping application built with React Native and TypeScript th
 ✔ Cart & Order Management
 ✔ Navigation using React Navigation
 ✔ Clean Architecture & Reusable Components
-
+Hello
 The application fetches product data from a public API and allows users to browse, view details, add products to cart, and place orders. Certain actions such as Add to Cart require authentication.
 
 🧠 Core Concepts
