@@ -247,6 +247,17 @@ TypeScript
 
 Redux Toolkit
 
+
+
+
+
+
+
+
+
+
+
+
 React Navigation
 
 AsyncStorage
